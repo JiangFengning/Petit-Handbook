@@ -1,0 +1,15 @@
+{
+  "identifier": "default",
+  "description": "离线手册主窗口：允许通过 plugin-http 读取聚合站上游数据",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "fs:default",
+    "fs:allow-app-write-recursive",
+    "opener:default",
+    {
+      "identifier": "http:default",
+      "allow": [{ "url": "https://xbgd.sanha2333.cn/**" }]
+    }
+  ]
+}

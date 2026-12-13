@@ -1,0 +1,33 @@
+[package]
+name = "maapetit-handbook"
+version = "0.1.0"
+description = "MaaPetit 离线手册的 Android/Tauri 宿主"
+authors = ["MaaPetit contributors"]
+edition = "2021"
+
+[lib]
+# 移动端需要 staticlib/cdylib，桌面端复用 rlib
+name = "maapetit_handbook_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+# 自定义食谱与日志写入 App 私有目录
+tauri-plugin-fs = { version = "2" }
+# 聚合站外链跳转
+tauri-plugin-opener = { version = "2" }
+# 聚合站在 App 内直连上游；关闭默认 cookies 特性，避免移动端写入多余持久化状态
+tauri-plugin-http = { version = "2", default-features = false, features = [
+    "rustls-tls",
+    "http2",
+    "charset",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+# 保留行号级调试信息，便于崩溃回溯
+debug = "line-tables-only"

@@ -1,0 +1,10 @@
+# Cargo 编译产物
+/target/
+
+# Tauri 自动生成的 capability schema
+/gen/schemas
+
+# Android 构建产物
+/gen/android/.gradle/
+/gen/android/app/build/
+/gen/android/local.properties
