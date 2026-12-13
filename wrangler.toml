@@ -1,0 +1,8 @@
+name = "petit-handbook"
+compatibility_date = "2026-12-14"
+main = "worker.js"
+
+# 静态手册页面；/xbgd-api 由 worker.js 拦截并反代到上游
+[assets]
+directory = "./dist"
+binding = "ASSETS"
