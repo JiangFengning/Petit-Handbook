@@ -109,6 +109,8 @@ export default function App() {
   const [targets, setTargets] = useState<JumpTargets>(INITIAL_TARGETS);
   const [backStack, setBackStack] = useState<{ page: PageKey; label: string }[]>([]);
   const [themeMode, setThemeMode] = useState<ThemeMode | 'system'>(readStoredTheme);
+  // 初始为 system 时必须用解析后的实际模式驱动按钮，否则首次点击只把 system 固定成当前模式，看似不生效
+  const resolvedTheme = resolveThemeMode(themeMode);
   const [language, setLanguageState] = useState<SupportedLanguage>(
     () => (i18n.resolvedLanguage ?? i18n.language) as SupportedLanguage,
   );
@@ -281,16 +283,16 @@ export default function App() {
     <div className="shrink-0 border-t border-border-chrome px-3 py-2.5 flex flex-col gap-2">
       <button
         type="button"
-        onClick={() => setThemeMode(themeMode === 'dark' ? 'light' : 'dark')}
+        onClick={() => setThemeMode(resolvedTheme === 'dark' ? 'light' : 'dark')}
         className="w-full h-8 px-2 rounded-[8px] flex items-center gap-2 text-[13px] text-text-secondary hover:bg-bg-hover hover:text-text-primary transition-colors"
       >
-        {themeMode === 'dark' ? (
+        {resolvedTheme === 'dark' ? (
           <Sun className="w-4 h-4 shrink-0 text-text-muted" strokeWidth={1.75} />
         ) : (
           <Moon className="w-4 h-4 shrink-0 text-text-muted" strokeWidth={1.75} />
         )}
         <span className="flex-1 min-w-0 truncate">
-          {themeMode === 'dark' ? t('settings.themeLight', '浅色模式') : t('settings.themeDark', '深色模式')}
+          {resolvedTheme === 'dark' ? t('settings.themeLight', '浅色模式') : t('settings.themeDark', '深色模式')}
         </span>
       </button>
       <label className="w-full h-8 px-2 rounded-[8px] flex items-center gap-2 text-[13px] text-text-secondary hover:bg-bg-hover transition-colors">
